@@ -1,0 +1,22 @@
+<h2 class="text-2xl font-bold mb-4">1. Debounce Blur</h2>
+<p class="mb-6 opacity-80">
+  A função debounce no Signal Forms agora aceita a opção 'blur'. Isso significa que você pode restringir as atualizações do modelo de dados para que ocorram apenas quando o usuário sai do campo de input, perdendo o foco no elemento.
+</p>
+<form class="flex flex-col gap-4 max-w-md">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">Username</legend>
+    <input 
+      type="text" 
+      [formField]="userForm.username" 
+      class="input w-full" 
+      placeholder="Digite e tire o foco..." 
+    />
+  </fieldset>
+  
+  <div class="card bg-base-300 shadow-sm mt-4">
+    <div class="card-body p-4">
+      <h3 class="card-title text-sm">Valor no Signal (Model)</h3>
+      <code class="bg-base-100 p-2 rounded">{{ model().username || 'Vazio' }}</code>
+    </div>
+  </div>
+</form>

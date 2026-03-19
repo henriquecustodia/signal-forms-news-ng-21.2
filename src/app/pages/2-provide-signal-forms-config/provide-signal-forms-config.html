@@ -1,0 +1,23 @@
+<h2 class="text-2xl font-bold mb-4">2. Provide Signal Forms Config</h2>
+<p class="mb-6 opacity-80">
+  Usando o provider global <code>provideSignalFormsConfig</code>, form fields recebem de volta as
+  classes CSS <code>ng-invalid</code>, <code>ng-touched</code>, etc.<br />
+  Testa digitando algo e apagando em seguida.
+</p>
+<form class="flex flex-col gap-4 max-w-md">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">Nome (Obrigatório)</legend>
+    <input
+      type="text"
+      [formField]="configForm.name"
+      class="input w-full form-control-styled"
+      placeholder="Digite e apague..."
+    />
+
+    @if (configForm.name().touched()) {
+      @for (error of configForm.name().errors(); track error) {
+        <p class="label text-error font-bold">{{ error.message }}</p>
+      }
+    }
+  </fieldset>
+</form>

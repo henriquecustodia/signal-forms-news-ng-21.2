@@ -1,0 +1,39 @@
+<h2 class="text-2xl font-bold mb-4">7. CompatForm para Reactive Forms Interno</h2>
+<p class="mb-6 opacity-80">
+  O helper <code>compatForm</code> permite inserir pedaços de Reactive Forms (como
+  <code>FormGroup</code>) diretamente dentro de um Signal Form raiz.
+</p>
+<form class="flex flex-col gap-4 max-w-md">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend flex gap-2 w-full">
+      Ticket ID <span class="badge badge-primary">Signal Forms</span> (Obrigatório)
+    </legend>
+    <input [formField]="checkinForm.ticketId" class="input w-full" placeholder="12345" />
+
+    @if (checkinForm.ticketId().touched()) {
+      @for (item of checkinForm.ticketId().errors(); track item) {
+        <div class="text-error font-bold">{{ item.message }}</div>
+      }
+    }
+  </fieldset>
+
+  <form [formGroup]="checkinFormModel().passenger">
+    <fieldset class="fieldset w-full">
+      <legend class="fieldset-legend px-2 font-bold text-sm">
+        Passenger (Reactive FormControl)
+      </legend>
+      <input
+        formControlName="firstName"
+        class="input w-full mt-2"
+        placeholder="Jane Doe"
+        title="Nome"
+      />
+
+      @if (checkinForm.passenger().control().touched) {
+        @if (checkinForm.passenger().control().controls.firstName.hasError('required')) {
+          <div class="text-error font-bold">O nome é obrigatório!</div>
+        }
+      }
+    </fieldset>
+  </form>
+</form>

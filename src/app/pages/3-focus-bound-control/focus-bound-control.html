@@ -1,0 +1,36 @@
+<h2 class="text-2xl font-bold mb-4">3. Focus Bound Control</h2>
+<p class="mb-6 opacity-80">
+  O método <code>focusBoundControl()</code> encontra automaticamente o controle de UI associado e
+  aplica foco, eliminando referências como #emailInput.
+</p>
+<form class="flex flex-col gap-4 max-w-md">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">E-mail</legend>
+    <input
+      type="email"
+      [formField]="loginForm.email"
+      class="input w-full"
+      placeholder="seu@email.com"
+    />
+
+    @for (error of loginForm.email().errors(); track error) {
+      <p class="text-red-500">{{ error.message }}</p>
+    }
+  </fieldset>
+
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">Senha</legend>
+    <input
+      type="password"
+      [formField]="loginForm.password"
+      class="input w-full"
+      placeholder="senha"
+    />
+
+    @for (error of loginForm.password().errors(); track error) {
+      <p class="text-red-500">{{ error.message }}</p>
+    }
+  </fieldset>
+
+  <button type="button" class="btn btn-primary" (click)="submit()">Focar no primeiro erro</button>
+</form>

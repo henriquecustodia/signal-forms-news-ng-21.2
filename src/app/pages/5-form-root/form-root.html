@@ -1,0 +1,19 @@
+<h2 class="text-2xl font-bold mb-4">5. A Diretiva formRoot</h2>
+<p class="mb-6 opacity-80">
+  Ao aplicar a diretiva <code>[formRoot]="form"</code> no elemento raiz <code>&lt;form&gt;</code>, o
+  Angular gerencia a submissão automaticamente quando o usuário clica em um botão de submit ou
+  pressiona “Enter” no input.
+</p>
+<form class="flex flex-col gap-4 max-w-md" [formRoot]="meuFormulario">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">Nome</legend>
+    <input
+      type="text"
+      [formField]="meuFormulario.nome"
+      class="input w-full"
+      placeholder="Aperte Enter para enviar..."
+    />
+  </fieldset>
+
+  <button type="submit" class="btn btn-primary">Enviar</button>
+</form>

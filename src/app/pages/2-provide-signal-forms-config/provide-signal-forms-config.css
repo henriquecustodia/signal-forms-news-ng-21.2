@@ -1,0 +1,8 @@
+@reference "../../../styles.css";
+
+.form-control-styled.ng-invalid.ng-touched {
+  @apply input-error border-error;
+}
+.form-control-styled.ng-valid.ng-touched {
+  @apply input-success border-success;
+}

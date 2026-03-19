@@ -1,0 +1,29 @@
+<h2 class="text-2xl font-bold mb-4">6. SignalFormControl num FormGroup Pai</h2>
+<p class="mb-6 opacity-80">
+  O <code>SignalFormControl</code> atua como uma ponte para usar validações baseadas em Signals
+  dentro de uma infraestrutura tradicional via <code>FormGroup</code> e Reactive Forms.
+</p>
+<form [formGroup]="passengerGroup" class="flex flex-col gap-4 max-w-md">
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">Nome (Reactive Form Padrão)</legend>
+    <input formControlName="firstName" class="input w-full" placeholder="John Doe" />
+  </fieldset>
+
+  <fieldset class="fieldset w-full">
+    <legend class="fieldset-legend flex gap-2 w-full">
+      Telefone <span class="badge badge-primary">SignalFormControl</span> (Obrigatório)
+    </legend>
+    <input formControlName="phoneNumber" class="input w-full" placeholder="(00) 00000-0000" />
+
+    @for (item of phoneNumber.fieldTree().errors(); track $index) {
+      <p class="fieldset-label text-error font-bold">{{ item.message }}</p>
+    }
+  </fieldset>
+
+  <div class="card bg-base-300 shadow-sm mt-4">
+    <div class="card-body p-4 text-sm">
+      <p><b>FormGroup Válido?</b> {{ passengerGroup.valid }}</p>
+      <p><b>Valores:</b> {{ passengerGroup.value | json }}</p>
+    </div>
+  </div>
+</form>
