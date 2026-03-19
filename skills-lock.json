@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "daisyui": {
+      "source": "pzyyll/ai-agents",
+      "sourceType": "github",
+      "computedHash": "5dc9f7ba7f20a5c00cf241bf281c52906534db9c2a99712dac4dc953ad440cfe"
+    },
+    "tailwind-4-docs": {
+      "source": "lombiq/tailwind-agent-skills",
+      "sourceType": "github",
+      "computedHash": "883754f860c9b4115ae7bf14b5dabb469a297c74b8a308a2d870d9c90af1ac00"
+    }
+  }
+}
